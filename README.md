@@ -241,17 +241,21 @@ Open **http://localhost:3000** and you'll land on this week, with a few sample e
 
 **This project exists to be built together.** Whether it's your first open-source PR or your five-hundredth, there's a piece for you, and we'd love your help.
 
-- 🐣 **New here?** Look for issues labelled **good first issue** (they're being written now).
+- 🐣 **New here?** Browse the [**good first issues**](https://github.com/harshwardhan-kp/chronodeck/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22+no%3Aassignee).
 - 🎨 **Design-minded?** Polish, empty states, dark mode and motion all need a careful eye.
 - 🧠 **Into agents?** The agent panel and MCP server are wide open.
 - 🐛 **Found something off?** Open an issue. Small reports help a lot.
+
+**How to claim an issue**
+
+Comment **`/assign`** on any open, unassigned issue and it's yours, assigned automatically with no need to wait for a maintainer. Changed your mind? Comment **`/unassign`**. To keep things fair, you can hold up to 3 open issues at a time.
 
 **How to send a change**
 
 1. Fork the repo and create a branch: `git checkout -b feat/your-idea`
 2. Make your change. Keep new data access inside `src/lib/actions`.
 3. Run `npm run lint` and `npm run build`.
-4. Open a pull request saying what changed and why. Add a screenshot for anything visual.
+4. Open a pull request saying what changed and why, with `Closes #<issue>` in the description. Add a screenshot for anything visual.
 
 > [!IMPORTANT]
 > One rule keeps Chronodeck agent-native: **features change data through actions, never by writing to storage directly.** That way every feature is usable by agents for free.
@@ -261,7 +265,7 @@ Open **http://localhost:3000** and you'll land on this week, with a few sample e
 ## 💜 Contributors
 
 <a href="https://github.com/harshwardhan-kp/chronodeck/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=harshwardhan-kp/chronodeck" alt="Contributors">
+  <img src="https://contrib.rocks/image?repo=harshwardhan-kp/chronodeck&max=100&columns=12" alt="Contributors">
 </a>
 
 <sub>Your face could be here. Pick something from the <a href="#-roadmap">roadmap</a> and say hi. 👋</sub>

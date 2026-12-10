@@ -1,0 +1,82 @@
+# Lets anyone claim an issue by commenting `/assign` (or `/claim`), and give
+# it back with `/unassign`. GitHub only lets people with write access assign
+# themselves, so this workflow does it for them.
+#
+# It never checks out or runs code from the repository or from pull requests;
+# it only reads the comment and updates assignees.
+name: Claim issues
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+concurrency:
+  group: claim-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    # Issues only (not pull requests), human comments that start with a command.
+    if: >-
+      !github.event.issue.pull_request &&
+      github.event.comment.user.type != 'Bot' &&
+      (startsWith(github.event.comment.body, '/assign') ||
+       startsWith(github.event.comment.body, '/claim') ||
+       startsWith(github.event.comment.body, '/unassign'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const MAX_OPEN_CLAIMS = 3;
+            const { owner, repo } = context.repo;
+            const issue = context.payload.issue;
+            const user = context.payload.comment.user.login;
+            const command = context.payload.comment.body.trim().split(/\s+/)[0].toLowerCase();
+            const assignees = (issue.assignees || []).map((a) => a.login);
+
+            const reply = (body) =>
+              github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body });
+            const react = (content) =>
+              github.rest.reactions.createForIssueComment({
+                owner, repo, comment_id: context.payload.comment.id, content,
+              });
+
+            if (command === "/unassign") {
+              if (!assignees.includes(user)) return reply(`@${user} you're not assigned to this issue.`);
+              await github.rest.issues.removeAssignees({ owner, repo, issue_number: issue.number, assignees: [user] });
+              await react("+1");
+              return reply(`@${user} unassigned. Thanks for letting us know! This issue is open for someone else to pick up.`);
+            }
+
+            if (command !== "/assign" && command !== "/claim") return;
+
+            if (issue.state === "closed") return reply(`@${user} this issue is already closed.`);
+            if (assignees.includes(user)) return react("+1");
+            if (assignees.length > 0) {
+              return reply(
+                `@${user} this issue is already assigned to ${assignees.map((a) => "@" + a).join(", ")}. ` +
+                `Have a look at the other [open, unassigned issues](https://github.com/${owner}/${repo}/issues?q=is%3Aopen+is%3Aissue+no%3Aassignee), ` +
+                `or ask here if it looks stalled.`
+              );
+            }
+
+            const { data: open } = await github.rest.search.issuesAndPullRequests({
+              q: `repo:${owner}/${repo} is:issue is:open assignee:${user}`,
+            });
+            if (open.total_count >= MAX_OPEN_CLAIMS) {
+              return reply(
+                `@${user} you already have ${open.total_count} open issues assigned. ` +
+                `Please finish or \`/unassign\` one of them first, so others get a chance too.`
+              );
+            }
+
+            await github.rest.issues.addAssignees({ owner, repo, issue_number: issue.number, assignees: [user] });
+            await react("rocket");
+            await reply(
+              `@${user} it's yours! 🎉 When your pull request is ready, include \`Closes #${issue.number}\` in its description. ` +
+              `If you can't continue, comment \`/unassign\` so someone else can pick it up.`
+            );
