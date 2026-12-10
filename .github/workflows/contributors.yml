@@ -1,0 +1,48 @@
+# Keeps the avatar grid in README.md's Contributors section in sync with
+# GitHub's contributors list, so new contributors appear right after merge.
+name: Update contributors
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contributors
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require("fs");
+            const START = "<!-- CONTRIBUTORS:START -->";
+            const END = "<!-- CONTRIBUTORS:END -->";
+            const { owner, repo } = context.repo;
+            const people = (await github.paginate(github.rest.repos.listContributors, { owner, repo, per_page: 100 }))
+              .filter((p) => p.type === "User");
+            const cells = people.map((p) =>
+              `  <a href="https://github.com/${p.login}" title="${p.login}"><img src="https://avatars.githubusercontent.com/u/${p.id}?s=128&v=4" width="64" height="64" alt="${p.login}"></a>`
+            );
+            const block = `${START}\n<p>\n${cells.join("\n")}\n</p>\n${END}`;
+            const readme = fs.readFileSync("README.md", "utf8");
+            const pattern = new RegExp(`${START}[\\s\\S]*?${END}`);
+            if (!pattern.test(readme)) return core.setFailed("Contributors markers not found in README.md");
+            const next = readme.replace(pattern, block);
+            if (next === readme) return core.info("Contributors already up to date");
+            fs.writeFileSync("README.md", next);
+            core.setOutput("changed", "true");
+        id: build
+      - if: steps.build.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update contributors in README"
+          git push

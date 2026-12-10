@@ -264,9 +264,12 @@ Comment **`/assign`** on any open, unassigned issue and it's yours, assigned aut
 
 ## 💜 Contributors
 
-<a href="https://github.com/harshwardhan-kp/chronodeck/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=harshwardhan-kp/chronodeck&max=100&columns=12" alt="Contributors">
-</a>
+<!-- CONTRIBUTORS:START -->
+<p>
+  <a href="https://github.com/harshwardhan-kp" title="harshwardhan-kp"><img src="https://github.com/harshwardhan-kp.png?size=128" width="64" height="64" alt="harshwardhan-kp"></a>
+  <a href="https://github.com/mohamedhekal" title="mohamedhekal"><img src="https://github.com/mohamedhekal.png?size=128" width="64" height="64" alt="mohamedhekal"></a>
+</p>
+<!-- CONTRIBUTORS:END -->
 
 <sub>Your face could be here. Pick something from the <a href="#-roadmap">roadmap</a> and say hi. 👋</sub>
 
