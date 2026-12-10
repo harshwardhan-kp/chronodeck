@@ -266,8 +266,8 @@ Comment **`/assign`** on any open, unassigned issue and it's yours, assigned aut
 
 <!-- CONTRIBUTORS:START -->
 <p>
-  <a href="https://github.com/harshwardhan-kp" title="harshwardhan-kp"><img src="https://github.com/harshwardhan-kp.png?size=128" width="64" height="64" alt="harshwardhan-kp"></a>
-  <a href="https://github.com/mohamedhekal" title="mohamedhekal"><img src="https://github.com/mohamedhekal.png?size=128" width="64" height="64" alt="mohamedhekal"></a>
+  <a href="https://github.com/harshwardhan-kp" title="harshwardhan-kp"><img src="https://avatars.githubusercontent.com/u/181504774?s=128&v=4" width="64" height="64" alt="harshwardhan-kp"></a>
+  <a href="https://github.com/mohamedhekal" title="mohamedhekal"><img src="https://avatars.githubusercontent.com/u/21014387?s=128&v=4" width="64" height="64" alt="mohamedhekal"></a>
 </p>
 <!-- CONTRIBUTORS:END -->
 
