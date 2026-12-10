@@ -39,3 +39,20 @@ body {
 ::selection {
   background: var(--color-lavender-line);
 }
+
+/* Respect the OS "reduce motion" setting: near-instant transitions and animations,
+   and no backdrop blur on dialogs (e.g. the new-event dialog). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  dialog::backdrop {
+    backdrop-filter: none !important;
+  }
+}
