@@ -40,7 +40,7 @@ export function EventCard({ event, startMin, endMin, lane, lanes, onDuplicate, o
       >
         {compact ? (
           <p className="truncate pr-6 text-xs">
-            <span className="font-medium">{event.title}</span> <span className="opacity-70">{range}</span>
+            <span className="font-medium">{event.title}</span> <span className="text-xs font-normal">{range}</span>
           </p>
         ) : (
           <>
