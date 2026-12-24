@@ -272,6 +272,7 @@ Comment **`/assign`** on any open, unassigned issue and it's yours, assigned aut
   <a href="https://github.com/SajalRawat" title="SajalRawat"><img src="https://avatars.githubusercontent.com/u/71058080?s=128&v=4" width="64" height="64" alt="SajalRawat"></a>
   <a href="https://github.com/tamnisan" title="tamnisan"><img src="https://avatars.githubusercontent.com/u/126195404?s=128&v=4" width="64" height="64" alt="tamnisan"></a>
   <a href="https://github.com/Veerhooda" title="Veerhooda"><img src="https://avatars.githubusercontent.com/u/157895177?s=128&v=4" width="64" height="64" alt="Veerhooda"></a>
+  <a href="https://github.com/amarnotcool" title="amarnotcool"><img src="https://avatars.githubusercontent.com/u/248395074?s=128&v=4" width="64" height="64" alt="amarnotcool"></a>
 </p>
 <!-- CONTRIBUTORS:END -->
 
