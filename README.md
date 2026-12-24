@@ -147,7 +147,7 @@ flowchart LR
     UI["🖥️ Calendar UI"]:::ui --> A
     AG["🤖 Agent panel<br/><i>planned</i>"]:::plan -.-> A
     MCP["🔌 MCP server<br/><i>planned</i>"]:::plan -.-> A
-    A["⚡ Actions<br/>createEvent · listEvents · deleteEvent"]:::core --> S["🗃️ Event store"]:::core
+    A["⚡ Actions<br/>createEvent · getEvent · listEvents · deleteEvent"]:::core --> S["🗃️ Event store"]:::core
     S --> SA["💾 StorageAdapter"]:::core
     SA --> LS[("localStorage")]:::store
     SA -.-> IDB[("IndexedDB / sync<br/><i>later</i>")]:::plan
@@ -178,7 +178,7 @@ src/
    ├─ storage/           StorageAdapter interface + localStorage implementation
    ├─ events/            Event types, categories, sample data, store, filters
    ├─ calendar/          Date helpers + the overlap layout for the time grid
-   └─ actions/           createEvent · listEvents · deleteEvent
+   └─ actions/           createEvent · getEvent · listEvents · deleteEvent
 ```
 
 </details>
