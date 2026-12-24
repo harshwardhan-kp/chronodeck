@@ -86,6 +86,14 @@ export async function createEvent(input: NewEventInput, store: EventStore = even
   return event;
 }
 
+/** Returns a single event by id. */
+export async function getEvent(id: string, store: EventStore = eventStore): Promise<CalendarEvent> {
+  if (!id?.trim()) throw new ActionError("id is required");
+  const event = store.getAll().find((e) => e.id === id);
+  if (!event) throw new ActionError(`no event with id "${id}"`);
+  return event;
+}
+
 /** Removes an event by id. */
 export async function deleteEvent(id: string, store: EventStore = eventStore): Promise<void> {
   const events = store.getAll();
