@@ -15,6 +15,12 @@ import { TimeGrid } from "./time-grid";
 import type { CalendarViewMode } from "./types";
 import { ViewToggle } from "./view-toggle";
 
+const SUBTITLES: Record<CalendarViewMode, string> = {
+  day: "Day at a glance.",
+  week: "Week at a glance.",
+  month: "Month at a glance.",
+};
+
 /** The Calendar page: header, toolbar, category chips and the active view. */
 export function CalendarView() {
   const allEvents = useEvents();
@@ -76,7 +82,7 @@ export function CalendarView() {
       <PageHeader
         breadcrumb={["Workspace", "Calendar"]}
         title="Calendar"
-        subtitle="Your week at a glance: events, meetings and reminders."
+        subtitle={SUBTITLES[view]}
         actions={
           <>
             <label className="relative">
