@@ -40,11 +40,11 @@ export function EventCard({ event, startMin, endMin, lane, lanes, onDuplicate, o
       >
         {compact ? (
           <p className="truncate pr-6 text-xs">
-            <span className="font-medium">{event.title}</span> <span className="opacity-70">{range}</span>
+            <span className="font-medium">{event.title}</span> <span>{range}</span>
           </p>
         ) : (
           <>
-            <p className="truncate pr-6 text-[11px] opacity-75">{range}</p>
+            <p className="truncate pr-6 text-[11px]">{range}</p>
             <p className="mt-0.5 line-clamp-2 pr-2 text-[13px] font-medium leading-snug">{event.title}</p>
             {event.status === "confirmed" && height >= 72 && (
               <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-full bg-white/70 px-2 py-0.5 text-[10px] font-medium">

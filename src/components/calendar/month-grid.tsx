@@ -46,7 +46,7 @@ export function MonthGrid({ anchor, events, now, onDayClick }: MonthGridProps) {
                 const c = EVENT_COLOR_CLASSES[e.color];
                 return (
                   <span key={e.id} className={`truncate rounded-md px-1.5 py-0.5 text-[11px] ${c.card} ${c.ink}`}>
-                    <span className="opacity-70">{formatTime(new Date(e.start))}</span> {e.title}
+                    <span>{formatTime(new Date(e.start))}</span> {e.title}
                   </span>
                 );
               })}
