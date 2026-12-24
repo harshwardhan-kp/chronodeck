@@ -11,9 +11,26 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
+const title = "Chronodeck";
+const description = "An open-source, agent-native personal Kanban board and calendar.";
+
 export const metadata: Metadata = {
-  title: "Chronodeck",
-  description: "An open-source, agent-native personal Kanban board and calendar.",
+  metadataBase: new URL("https://chronodeck-phi.vercel.app"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: title,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [{ url: "/opengraph-image.png", alt: "Chronodeck calendar and Kanban board" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
