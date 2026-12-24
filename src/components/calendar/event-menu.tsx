@@ -104,7 +104,12 @@ export function EventMenu({
         aria-label="Event options"
         aria-haspopup="menu"
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        // Keep focus in the open menu, so its onBlur doesn't close it just before this click toggles it.
+        onMouseDown={(event) => open && event.preventDefault()}
+        onClick={() => {
+          setOpen((value) => !value);
+          if (open) triggerRef.current?.focus();
+        }}
         className="grid size-6 place-items-center rounded-md hover:bg-black/5"
       >
         <MoreHorizontal className="size-4" />
@@ -131,7 +136,7 @@ export function EventMenu({
             role="menuitem"
             tabIndex={-1}
             className={item}
-            onClick={() => (setOpen(false), onDuplicate())}
+            onClick={() => (setOpen(false), triggerRef.current?.focus(), onDuplicate())}
           >
             <Copy className="size-3.5" /> Duplicate
           </button>
