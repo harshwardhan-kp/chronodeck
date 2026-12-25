@@ -269,9 +269,9 @@ Comment **`/assign`** on any open, unassigned issue and it's yours, assigned aut
   <a href="https://github.com/harshwardhan-kp" title="harshwardhan-kp"><img src="https://avatars.githubusercontent.com/u/181504774?s=128&v=4" width="64" height="64" alt="harshwardhan-kp"></a>
   <a href="https://github.com/harshthite593-cell" title="harshthite593-cell"><img src="https://avatars.githubusercontent.com/u/253929822?s=128&v=4" width="64" height="64" alt="harshthite593-cell"></a>
   <a href="https://github.com/mohamedhekal" title="mohamedhekal"><img src="https://avatars.githubusercontent.com/u/21014387?s=128&v=4" width="64" height="64" alt="mohamedhekal"></a>
-  <a href="https://github.com/SajalRawat" title="SajalRawat"><img src="https://avatars.githubusercontent.com/u/71058080?s=128&v=4" width="64" height="64" alt="SajalRawat"></a>
-  <a href="https://github.com/tamnisan" title="tamnisan"><img src="https://avatars.githubusercontent.com/u/126195404?s=128&v=4" width="64" height="64" alt="tamnisan"></a>
   <a href="https://github.com/Veerhooda" title="Veerhooda"><img src="https://avatars.githubusercontent.com/u/157895177?s=128&v=4" width="64" height="64" alt="Veerhooda"></a>
+  <a href="https://github.com/tamnisan" title="tamnisan"><img src="https://avatars.githubusercontent.com/u/126195404?s=128&v=4" width="64" height="64" alt="tamnisan"></a>
+  <a href="https://github.com/SajalRawat" title="SajalRawat"><img src="https://avatars.githubusercontent.com/u/71058080?s=128&v=4" width="64" height="64" alt="SajalRawat"></a>
   <a href="https://github.com/amarnotcool" title="amarnotcool"><img src="https://avatars.githubusercontent.com/u/248395074?s=128&v=4" width="64" height="64" alt="amarnotcool"></a>
 </p>
 <!-- CONTRIBUTORS:END -->
