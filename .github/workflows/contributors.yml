@@ -1,5 +1,6 @@
-# Keeps the avatar grid in README.md's Contributors section in sync with
-# GitHub's contributors list, so new contributors appear right after merge.
+# Keeps the avatar grid in README.md's Contributors section in sync with the
+# commit authors on main, so new contributors appear right after merge.
+# (GitHub's contributors API is cached and can miss them for hours.)
 name: Update contributors
 
 on:
@@ -26,8 +27,16 @@ jobs:
             const START = "<!-- CONTRIBUTORS:START -->";
             const END = "<!-- CONTRIBUTORS:END -->";
             const { owner, repo } = context.repo;
-            const people = (await github.paginate(github.rest.repos.listContributors, { owner, repo, per_page: 100 }))
-              .filter((p) => p.type === "User");
+            const commits = await github.paginate(github.rest.repos.listCommits, { owner, repo, sha: "main", per_page: 100 });
+            const byId = new Map();
+            // Oldest first, so people with equal commit counts keep the order they joined in.
+            for (const { author } of commits.reverse()) {
+              if (author?.type !== "User") continue;
+              const person = byId.get(author.id) ?? { id: author.id, login: author.login, commits: 0 };
+              person.commits++;
+              byId.set(author.id, person);
+            }
+            const people = [...byId.values()].sort((a, b) => b.commits - a.commits);
             const cells = people.map((p) =>
               `  <a href="https://github.com/${p.login}" title="${p.login}"><img src="https://avatars.githubusercontent.com/u/${p.id}?s=128&v=4" width="64" height="64" alt="${p.login}"></a>`
             );
