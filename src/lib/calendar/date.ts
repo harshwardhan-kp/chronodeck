@@ -84,6 +84,15 @@ export function toDateInput(d: Date): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
+/** Parses a yyyy-mm-dd string into a local midnight Date, or null if invalid. */
+export function parseDateInput(value: string | null | undefined): Date | null {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const [y, m, d] = value.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+  return date;
+}
+
 /** HH:mm for <input type="time">. */
 export function toTimeInput(d: Date): string {
   const p = (n: number) => String(n).padStart(2, "0");

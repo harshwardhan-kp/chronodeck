@@ -1,18 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
 import { useEvents } from "@/hooks/use-events";
 import { useNow } from "@/hooks/use-now";
 import { createEvent, deleteEvent } from "@/lib/actions";
-import { addDays, addMonths, monthGrid, startOfDay, weekDays, formatWeekRange } from "@/lib/calendar/date";
+import { addDays, addMonths, monthGrid, parseDateInput, startOfDay, toDateInput, weekDays, formatWeekRange } from "@/lib/calendar/date";
 import { filterEvents, type CalendarEvent, type CategoryId } from "@/lib/events";
 import { PageHeader } from "@/components/shell/page-header";
 import { CategoryChips } from "./category-chips";
 import { MonthGrid } from "./month-grid";
 import { NewEventDialog } from "./new-event-dialog";
 import { TimeGrid } from "./time-grid";
-import type { CalendarViewMode } from "./types";
+import { CALENDAR_VIEWS, type CalendarViewMode } from "./types";
 import { ViewToggle } from "./view-toggle";
 
 const SUBTITLES: Record<CalendarViewMode, string> = {
@@ -27,14 +28,31 @@ export function CalendarView() {
   const nowMs = useNow();
   const now = useMemo(() => (nowMs === null ? null : new Date(nowMs)), [nowMs]);
 
-  const [view, setView] = useState<CalendarViewMode>("week");
-  /** The day the view is centered on; null means "today". */
-  const [anchorState, setAnchor] = useState<Date | null>(null);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const viewParam = searchParams.get("view");
+  const view: CalendarViewMode =
+    viewParam && (CALENDAR_VIEWS as readonly string[]).includes(viewParam) ? (viewParam as CalendarViewMode) : "week";
+  const dateParam = useMemo(() => parseDateInput(searchParams.get("date")), [searchParams]);
+
   const [category, setCategory] = useState<CategoryId | null>(null);
   const [query, setQuery] = useState("");
   const [dialogStart, setDialogStart] = useState<Date | null>(null);
 
-  const anchor = anchorState ?? (now ? startOfDay(now) : null);
+  const anchor = dateParam ?? (now ? startOfDay(now) : null);
+
+  const updateParams = (nextView: CalendarViewMode, nextDate: Date | null) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("view", nextView);
+    if (nextDate) {
+      params.set("date", toDateInput(nextDate));
+    } else {
+      params.delete("date");
+    }
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  };
 
   // Visible days and range for the current view.
   const range = useMemo(() => {
@@ -56,7 +74,7 @@ export function CalendarView() {
 
   const step = (dir: 1 | -1) => {
     if (!anchor) return;
-    setAnchor(view === "month" ? addMonths(anchor, dir) : addDays(anchor, view === "week" ? 7 * dir : dir));
+    updateParams(view, view === "month" ? addMonths(anchor, dir) : addDays(anchor, view === "week" ? 7 * dir : dir));
   };
 
   const openNew = (start?: Date) => {
@@ -108,7 +126,7 @@ export function CalendarView() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 px-8 pb-4 pt-6">
         <div className="flex items-center gap-3">
-          <ViewToggle value={view} onChange={setView} />
+          <ViewToggle value={view} onChange={(v) => updateParams(v, dateParam)} />
           <div className="flex items-center gap-1">
             <button aria-label="Previous" onClick={() => step(-1)} className="grid size-8 place-items-center rounded-full hover:bg-canvas">
               <ChevronLeft className="size-4" />
@@ -118,7 +136,10 @@ export function CalendarView() {
             </button>
           </div>
           <span className="text-sm font-medium" aria-live="polite">{range?.label}</span>
-          <button onClick={() => setAnchor(null)} className="rounded-full border border-line px-3 py-1 text-xs hover:bg-canvas">
+          <button
+            onClick={() => updateParams(view, now ? startOfDay(now) : null)}
+            className="rounded-full border border-line px-3 py-1 text-xs hover:bg-canvas"
+          >
             Today
           </button>
         </div>
@@ -129,7 +150,7 @@ export function CalendarView() {
         {!anchor || !range ? (
           <div className="flex-1" aria-busy />
         ) : view === "month" ? (
-          <MonthGrid anchor={anchor} events={visible} now={now} onDayClick={(d) => (setAnchor(d), setView("day"))} />
+          <MonthGrid anchor={anchor} events={visible} now={now} onDayClick={(d) => updateParams("day", d)} />
         ) : (
           <TimeGrid
             days={range.days}

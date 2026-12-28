@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAV_ITEMS } from "./nav-items";
 import { Logo } from "./logo";
+import { MiniCalendar } from "./mini-calendar";
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -37,6 +38,8 @@ export function Sidebar() {
           );
         })}
       </nav>
+
+      <MiniCalendar />
 
       <div className="mt-auto px-3 text-xs leading-relaxed text-muted">
         Open source ·{" "}
